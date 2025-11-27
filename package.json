@@ -1,0 +1,38 @@
+{
+  "name": "cordova-plugin-tiktok",
+  "version": "1.0.0",
+  "description": "Cordova plugin for TikTok App Events SDK",
+  "main": "www/TikTok.js",
+  "cordova": {
+    "id": "cordova-plugin-tiktok",
+    "platforms": [
+      "android",
+      "ios"
+    ]
+  },
+  "keywords": [
+    "cordova",
+    "ecosystem:cordova",
+    "cordova-android",
+    "cordova-ios",
+    "tiktok",
+    "analytics",
+    "events",
+    "tracking"
+  ],
+  "engines": {
+    "cordovaDependencies": {
+      "1.0.0": {
+        "cordova": ">=9.0.0",
+        "cordova-android": ">=9.0.0",
+        "cordova-ios": ">=6.0.0"
+      }
+    }
+  },
+  "author": "Gratitude",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gratitude/cordova-plugin-tiktok.git"
+  }
+}

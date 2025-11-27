@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+    id="cordova-plugin-tiktok"
+    version="1.0.0">
+
+    <name>TikTok Events</name>
+    <description>Cordova TikTok App Events SDK Plugin</description>
+    <license>MIT</license>
+    <keywords>cordova,tiktok,events,analytics</keywords>
+
+    <!-- JavaScript API -->
+    <js-module src="www/TikTok.js" name="TikTok">
+        <clobbers target="window.TikTok" />
+    </js-module>
+
+    <!-- Android Platform -->
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="TikTok">
+                <param name="android-package" value="com.gratitude.tiktok.TikTokPlugin"/>
+            </feature>
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+        </config-file>
+
+        <source-file src="src/android/TikTokPlugin.java"
+            target-dir="src/com/gratitude/tiktok"/>
+
+        <!-- Add TikTok Android SDK dependency -->
+        <framework src="src/android/build.gradle" custom="true" type="gradleReference"/>
+    </platform>
+
+    <!-- iOS Platform -->
+    <platform name="ios">
+        <config-file target="config.xml" parent="/*">
+            <feature name="TikTok">
+                <param name="ios-package" value="TikTokPlugin"/>
+            </feature>
+        </config-file>
+
+        <header-file src="src/ios/TikTokPlugin.h"/>
+        <source-file src="src/ios/TikTokPlugin.m"/>
+
+        <!-- Add TikTok iOS SDK via CocoaPods -->
+        <podspec>
+            <config>
+                <source url="https://cdn.cocoapods.org/"/>
+            </config>
+            <pods use-frameworks="true">
+                <pod name="TikTokBusinessSDK" spec="~> 1.5.1"/>
+            </pods>
+        </podspec>
+
+        <config-file target="*-Info.plist" parent="NSUserTrackingUsageDescription">
+            <string>This app uses tracking to measure ad performance and improve your experience.</string>
+        </config-file>
+    </platform>
+</plugin>
