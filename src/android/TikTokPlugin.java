@@ -7,7 +7,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import com.tiktok.TikTokBusinessSdk;
-import com.tiktok.TTConfig;
+import com.tiktok.TikTokBusinessSdk.TTConfig;
 import com.tiktok.appevents.base.TTBaseEvent;
 
 import java.util.Map;
@@ -63,10 +63,9 @@ public class TikTokPlugin extends CordovaPlugin {
 
             cordova.getActivity().runOnUiThread(() -> {
                 try {
-                    TTConfig ttConfig = new TTConfig(cordova.getActivity().getApplication())
+                    TTConfig ttConfig = new TTConfig(cordova.getActivity().getApplication(), accessToken)
                         .setTTAppId(tiktokAppId)
-                        .setAppId(appId)
-                        .setAccessToken(accessToken);
+                        .setAppId(appId);
 
                     TikTokBusinessSdk.initializeSdk(ttConfig);
                     callbackContext.success("TikTok SDK initialized");
